@@ -15,9 +15,23 @@ export const showLoading = (container) => {
     `;
 };
 
-export const renderProfile = (container, userData) => {
+export const renderProfile = (container, userData, userRepos) => {
     const name = userData.name || userData.login;
     const bio = userData.bio || "Não possui Bio cadastrada.";
+
+    const repositoriesHTML = userRepos && userRepos.length > 0 ? userRepos.map(repo => `
+        <a href="${repo.html_url}" target="_blank">
+            <div class="repository-card">
+                <h3 title="${escapeHTML(repo.name)}">${escapeHTML(repo.name)}</h3>
+                <div class="repository-stats">
+                    <span>⭐ Stars: ${escapeHTML(repo.stargazers_count)}</span>
+                    <span>🍴 Forks: ${escapeHTML(repo.forks_count)}</span>
+                    <span>👀 Watchers: ${escapeHTML(repo.watchers_count)}</span>
+                    <span>💻 Linguagem: ${escapeHTML(repo.language || "Não informado")}</span>
+                </div>
+            </div>
+        </a>
+    `).join("") : `<p>Nenhum repositório encontrado.</p>`;
 
     container.innerHTML = `
         <div class="profile-card">
@@ -36,6 +50,11 @@ export const renderProfile = (container, userData) => {
                 <h4>👥Seguindo</h4>
                 <span>${escapeHTML(userData.following)}</span>
             </div>
+        </div>
+
+        <div class="profile-repositories">
+            <h2>Repositórios</h2>
+            <div class="repositories">${repositoriesHTML}</div>
         </div>
     `;
 };

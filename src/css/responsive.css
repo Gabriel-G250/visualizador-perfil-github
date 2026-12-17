@@ -21,6 +21,14 @@
   .container { 
     padding: var(--spacing-lg); 
   }
+
+  .repositories {
+    flex-direction: column;
+  }
+
+  .repository-stats span {
+    text-align: center;
+  }
   
   .container header #input-search,
   .container header #btn-search {

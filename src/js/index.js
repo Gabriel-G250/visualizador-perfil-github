@@ -1,4 +1,4 @@
-import { getGitHubUser } from "./githubApi.js";
+import { getGitHubUser, fetchGithubUserRepos } from "./githubApi.js";
 import { renderProfile, showLoading } from "./profileView.js";
 
 const inputSearch = document.getElementById("input-search");
@@ -16,9 +16,9 @@ const waitForMinimumLoadingTime = async (startedAt) => {
 };
 
 const searchProfile = async () => {
-    const searchValue = inputSearch.value.trim();
+    const userName = inputSearch.value.trim();
 
-    if (!searchValue) {
+    if (!userName) {
         alert("Por favor, digite o nome de usuário do GitHub.");
         return;
     }
@@ -27,7 +27,8 @@ const searchProfile = async () => {
     showLoading(profileResults);
 
     try {
-        const userData = await getGitHubUser(searchValue);
+        const userData = await getGitHubUser(userName);
+        const userRepos = await fetchGithubUserRepos(userName);
         await waitForMinimumLoadingTime(loadingStartedAt);
 
         if (!userData) {
@@ -36,7 +37,7 @@ const searchProfile = async () => {
             return;
         }
 
-        renderProfile(profileResults, userData);
+        renderProfile(profileResults, userData, userRepos);
     } catch (error) {
         await waitForMinimumLoadingTime(loadingStartedAt);
         profileResults.innerHTML = "";
