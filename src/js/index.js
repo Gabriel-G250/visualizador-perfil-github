@@ -46,6 +46,17 @@ btnSearch.addEventListener("click", async () => {
                     <p>${userData.bio || "Não possui Bio cadastrada."}</p>
                 </div>
             </div>
+
+            <div class="profile-counter">
+                <div class="followers card-counter">
+                    <h4>👥Seguidores</h4>
+                    <span>${userData.followers}</span>
+                </div>
+                <div class="following card-counter">
+                    <h4>👥Seguindo</h4>
+                    <span>${userData.following}</span>
+                </div>
+            </div>
         `
         
     } catch (error) {
