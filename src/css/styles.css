@@ -144,3 +144,53 @@ main {
 .container .profile-results.hide {
   display: none;
 }
+
+.container .profile-results {
+  display: flex;
+  width: 100%;
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: var(--spacing-lg);
+  width: 100%;
+  padding: var(--spacing-md);
+  border-radius: var(--radius);
+  background: var(--muted);
+}
+
+.profile-card.loading {
+  justify-content: center;
+  min-height: 6rem;
+  color: var(--muted-foreground);
+}
+
+.profile-card .loading-spinner {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: profileLoading 0.8s linear infinite;
+}
+
+.profile-card .profile-avatar {
+  flex: 0 0 auto;
+  width: 4.25rem;
+  height: 4.25rem;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: var(--shadow-sm);
+}
+
+.profile-card h2 {
+  margin-bottom: var(--spacing-xs);
+  font-size: var(--font-md);
+}
+
+.profile-card p {
+  color: var(--muted-foreground);
+  font-size: var(--font-xs);
+}
